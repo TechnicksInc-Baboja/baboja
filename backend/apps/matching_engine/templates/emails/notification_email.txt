@@ -1,0 +1,11 @@
+{{ title }}
+
+{{ message }}{% if demand_title %}
+
+Demand: {{ demand_title }}{% endif %}
+
+View in Dashboard: {{ deep_link }}
+
+---
+You received this email because you have a registered account on BuyDriven.
+BuyDriven — The buyer-driven marketplace

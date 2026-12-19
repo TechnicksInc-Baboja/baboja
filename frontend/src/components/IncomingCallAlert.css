@@ -1,0 +1,90 @@
+.incoming-call-alert {
+  position: fixed;
+  z-index: 1100;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  width: min(440px, calc(100vw - 32px));
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, .2);
+}
+
+.incoming-call-alert__icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.incoming-call-alert__copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.incoming-call-alert__copy strong {
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.incoming-call-alert__copy span {
+  overflow: hidden;
+  color: var(--gray-500);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.incoming-call-alert__open,
+.incoming-call-alert__decline {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.incoming-call-alert__open {
+  padding: 0 10px;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.incoming-call-alert__open:hover { background: var(--primary-dark); }
+
+.incoming-call-alert__decline {
+  width: 36px;
+  flex-shrink: 0;
+  color: #b91c1c;
+}
+
+.incoming-call-alert__decline:hover { background: #fef2f2; border-color: #fecaca; }
+
+.incoming-call-alert__error {
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .incoming-call-alert { top: 8px; right: 8px; width: calc(100vw - 16px); }
+}

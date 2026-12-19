@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Web favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A1120" />
+    <title>BuyerDriven - Dashboard</title>
+    <style>
+      /* Boot preloader lives in the HTML so it paints before the JS bundle
+         and global.css arrive. React removes it on first mount (main.jsx). */
+      #app-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background:
+          radial-gradient(70% 50% at 50% 0%, rgba(242, 89, 43, .08), transparent 62%),
+          #FFFFFF;
+        transition: opacity .3s ease;
+      }
+      #app-preloader.app-preloader--hide {
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* Main logo — the web preloader mark */
+      #app-preloader .app-preloader-logo-img {
+        width: min(240px, 62vw);
+        height: auto;
+        object-fit: contain;
+        animation: app-preloader-in .5s cubic-bezier(.22, 1, .36, 1) both;
+      }
+      #app-preloader .app-preloader-spinner {
+        width: 30px;
+        height: 30px;
+        border: 3px solid rgba(44, 62, 80, .1);
+        border-top-color: #F2592B;
+        border-right-color: #2C3E50;
+        border-radius: 50%;
+        animation: app-preloader-spin .8s linear infinite;
+      }
+      @keyframes app-preloader-spin { to { transform: rotate(360deg); } }
+      @keyframes app-preloader-in {
+        from { opacity: 0; transform: translateY(6px) scale(.98); }
+        to   { opacity: 1; transform: none; }
+      }
+
+      /* Mobile splash screen — main logo, phone-sized viewports only.
+         Shown by the inline script below, dismissed by React on first mount. */
+      #app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        background:
+          radial-gradient(70% 50% at 50% 0%, rgba(242, 89, 43, .1), transparent 62%),
+          #FFFFFF;
+        transition: opacity .4s cubic-bezier(.22, 1, .36, 1), visibility .4s;
+      }
+      #app-splash.app-splash--show { display: flex; }
+      #app-splash.app-splash--hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #app-splash .app-splash-logo {
+        width: min(260px, 68vw);
+        height: auto;
+        object-fit: contain;
+        animation: app-preloader-in .55s cubic-bezier(.22, 1, .36, 1) both;
+      }
+      #app-splash .app-splash-bar {
+        width: 96px;
+        height: 3px;
+        border-radius: 999px;
+        background: #E4E8F0;
+        overflow: hidden;
+      }
+      #app-splash .app-splash-bar::after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #FF8A5B 0%, #F2592B 52%, #E04A1C 100%);
+        animation: app-splash-bar 1.1s cubic-bezier(.22, 1, .36, 1) infinite;
+      }
+      @keyframes app-splash-bar {
+        0%   { transform: translateX(-110%); }
+        100% { transform: translateX(260%); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #app-preloader .app-preloader-spinner { animation-duration: 2s; }
+        #app-splash .app-splash-bar::after { animation-duration: 2.4s; }
+      }
+    </style>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+  </head>
+  <body>
+    <!-- Mobile splash screen (main logo) -->
+    <div id="app-splash" role="status" aria-label="Loading">
+      <img class="app-splash-logo" src="/logo-main.png" alt="" aria-hidden="true" />
+      <span class="app-splash-bar" aria-hidden="true"></span>
+    </div>
+
+    <!-- Web boot preloader (main logo) -->
+    <div id="app-preloader" role="status" aria-label="Loading">
+      <img class="app-preloader-logo-img" src="/logo-main.png" alt="" aria-hidden="true" />
+      <span class="app-preloader-spinner" aria-hidden="true"></span>
+    </div>
+
+    <div id="root"></div>
+    <script>
+      /* Show the splash only on phone-sized viewports, and only for the first
+         paint of the session — it is a presentation layer, nothing else. */
+      (function () {
+        try {
+          var isPhone = window.matchMedia('(max-width: 900px)').matches
+          var seen = sessionStorage.getItem('rd_splash_seen') === '1'
+          if (isPhone && !seen) {
+            document.getElementById('app-splash').classList.add('app-splash--show')
+          }
+        } catch (e) { /* ignore */ }
+      })()
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

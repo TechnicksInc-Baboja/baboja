@@ -1,0 +1,97 @@
+# Dependencies
+node_modules/
+**/node_modules/
+vendor/
+
+# Python virtual environments and caches
+.venv/
+venv/
+env/
+virt/
+**/virt/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+coverage.xml
+htmlcov/
+
+# Django and backend runtime data
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+db.sqlite3*
+backend/media/
+backend/staticfiles/
+
+# Environment and secret files
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Frontend builds and caches
+dist/
+dist-ssr/
+build/
+.vite/
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# Mobile and Expo
+.expo/
+.expo-shared/
+expo-env.d.ts
+web-build/
+android/
+ios/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.ipa
+
+# Test and coverage output
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Logs and package manager errors
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Certificates
+.local-cert/
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
