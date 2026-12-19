@@ -57,6 +57,7 @@ build/
 .expo-shared/
 expo-env.d.ts
 web-build/
+dist-web/
 android/
 ios/
 .gradle/
